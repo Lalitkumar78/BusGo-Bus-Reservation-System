@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-50 text-ink font-body antialiased dark:bg-primary-900 dark:text-gray-100;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display;
+}
+
+/* Signature element: a bus-ticket "stub" card with a perforated divider and
+   punched notches on the left/right edges, echoing a real paper ticket. */
+.ticket-card {
+  position: relative;
+  background: theme('colors.white');
+  border-radius: 1rem;
+  box-shadow: theme('boxShadow.ticket');
+}
+.dark .ticket-card {
+  background: theme('colors.primary.800');
+}
+
+.ticket-card::before,
+.ticket-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: theme('colors.gray.50');
+  transform: translateY(-50%);
+}
+.dark .ticket-card::before,
+.dark .ticket-card::after {
+  background: theme('colors.primary.900');
+}
+.ticket-card::before {
+  left: -10px;
+}
+.ticket-card::after {
+  right: -10px;
+}
+
+.ticket-divider {
+  position: relative;
+  border-top: 2px dashed theme('colors.line');
+  margin: 0;
+}
+.dark .ticket-divider {
+  border-top-color: theme('colors.primary.600');
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
